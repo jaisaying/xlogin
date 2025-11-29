@@ -5,19 +5,17 @@ function App() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
-  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitted(true);
-
-    // Check if fields are empty
-    if (!username || !password) {
+    
+    // Check for empty fields
+    if (username.trim() === '' || password.trim() === '') {
       setMessage('Please fill both fields');
       return;
     }
 
-    // Check credentials
+    // Check credentials - ONLY 'user' and 'password' should work
     if (username === 'user' && password === 'password') {
       setMessage('Welcome, user!');
     } else {
@@ -29,7 +27,7 @@ function App() {
     <div className="App">
       <div className="login-container">
         <h2>XLogin</h2>
-        <form onSubmit={handleSubmit} className="login-form">
+        <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="username">Username</label>
             <input
@@ -52,12 +50,10 @@ function App() {
             />
           </div>
           
-          <button type="submit" className="submit-btn">
-            Submit
-          </button>
+          <button type="submit">Submit</button>
         </form>
         
-        {isSubmitted && message && (
+        {message && (
           <div className={`message ${message.includes('Welcome') ? 'success' : 'error'}`}>
             {message}
           </div>

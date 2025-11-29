@@ -1,10 +1,10 @@
 .App {
+  font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   background-color: #f5f5f5;
-  font-family: Arial, sans-serif;
 }
 
 .login-container {
@@ -20,11 +20,6 @@
   text-align: center;
   margin-bottom: 1.5rem;
   color: #333;
-}
-
-.login-form {
-  display: flex;
-  flex-direction: column;
 }
 
 .form-group {
@@ -47,12 +42,8 @@
   box-sizing: border-box;
 }
 
-.form-group input:focus {
-  outline: none;
-  border-color: #007bff;
-}
-
-.submit-btn {
+button {
+  width: 100%;
   background-color: #007bff;
   color: white;
   padding: 0.75rem;
@@ -63,7 +54,7 @@
   margin-top: 1rem;
 }
 
-.submit-btn:hover {
+button:hover {
   background-color: #0056b3;
 }
 
